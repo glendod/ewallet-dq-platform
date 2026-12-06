@@ -1,0 +1,38 @@
+[project]
+name = "ewallet-dq-platform"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "glendod", email = "glendmarcel474@example.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.44.19",
+    "dbt-core>=1.12.8",
+    "dbt-snowflake>=1.12.6",
+    "faker>=40.69.0",
+    "google-genai>=3.7.0",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "snowflake-connector-python>=5.2.0",
+    "sqlfluff>=4.6.0",
+    "streamlit>=1.68.0",
+]
+
+[project.scripts]
+ewallet-dq-platform = "ewallet_dq_platform:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "sqlfluff>=4.6.0",
+]

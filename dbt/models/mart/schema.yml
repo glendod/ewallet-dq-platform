@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "Tabel dimensi pengguna dengan pelacakan riwayat perubahan status KYC menggunakan SCD Type 2."
+    tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
+            max_value: 1000000
+    columns:
+      - name: user_id
+        description: "Primary key unik pengguna e-wallet."
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_not_be_null
+
+      - name: email
+        description: "Alamat email pengguna (harus memenuhi format email standar)."
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_not_be_null
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+
+      - name: kyc_status
+        description: "Status verifikasi identitas pengguna."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['PENDING', 'VERIFIED', 'REJECTED']
+
+      - name: is_active
+        description: "Penanda versi rekaman pengguna yang sedang aktif saat ini (SCD Type 2)."
+        tests:
+          - not_null
+
+  - name: dim_merchants
+    description: "Tabel dimensi mitra merchant untuk segmentasi transaksi per kategori bisnis."
+    columns:
+      - name: merchant_id
+        description: "Primary key unik mitra merchant."
+        tests:
+          - unique
+          - not_null
+
+      - name: category
+        description: "Kategori industri merchant."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['F&B', 'RETAIL', 'TRANSPORT', 'UTILITIES', 'E-COMMERCE']
+
+  - name: fact_transactions
+    description: "Tabel fakta transaksi finansial yang dimuat secara incremental."
+    tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
+            max_value: 10000000
+    columns:
+      - name: transaction_id
+        description: "Primary key unik setiap transaksi."
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: "Foreign key ke dim_users untuk menjaga integritas referensial."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+
+      - name: merchant_id
+        description: "Foreign key ke dim_merchants."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_merchants')
+                field: merchant_id
+
+      - name: amount
+        description: "Nominal transaksi dalam Rupiah (wajib bernilai positif)."
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_not_be_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0.01
+                max_value: 100000000
+
+      - name: status
+        description: "Status penyelesaian transaksi."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['SUCCESS', 'FAILED', 'PENDING']

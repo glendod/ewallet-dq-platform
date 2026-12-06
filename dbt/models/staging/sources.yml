@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw_ewallet
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'EWALLET_DB') }}"
+    schema: RAW
+    description: "Landing zone data mentah hasil ingesti dari AWS S3"
+    tables:
+      - name: raw_users
+        description: "Data profil dan status KYC pengguna e-wallet"
+      - name: raw_merchants
+        description: "Data mitra merchant e-wallet"
+      - name: raw_transactions
+        description: "Log transaksi finansial e-wallet"

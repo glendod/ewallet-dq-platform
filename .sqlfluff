@@ -1,0 +1,21 @@
+[sqlfluff]
+dialect = snowflake
+templater = jinja
+max_line_length = 120
+exclude_rules = AM04, LT05, RF04, ST06
+
+[sqlfluff:indentation]
+indent_unit = space
+tab_space_size = 4
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+
+[sqlfluff:templater:jinja:context]
+this = EWALLET_DB.MART.FACT_TRANSACTIONS
+
+[sqlfluff:templater:jinja:macros]
+dbt_ref = {% macro ref(model_name) %}EWALLET_DB.MART.{{ model_name }}{% endmacro %}
+dbt_source = {% macro source(source_name, table_name) %}EWALLET_DB.{{ source_name }}.{{ table_name }}{% endmacro %}
+dbt_config = {% macro config() %}{% set _ = varargs %}{% set _ = kwargs %}{% endmacro %}
+dbt_is_incremental = {% macro is_incremental() %}True{% endmacro %}
