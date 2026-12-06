@@ -1,6 +1,6 @@
 # 🛡️ AI-Driven E-Wallet Data Quality & Observability Platform
 
-An end-to-end **Modern Data Stack** portfolio project engineered for **Data Quality Engineer** and **Data Engineer** roles in high-throughput fintech ecosystems[cite: 8, 9]. This platform automates ingestion, dimensional modeling (Star Schema, SCD Type 2, Incremental Loading), multi-layered data quality validation, **LLM-powered Root Cause Analysis (RCA)**, real-time Telegram incident alerting, and interactive observability dashboards[cite: 8, 9].
+An end-to-end **Modern Data Stack** portfolio project engineered for **Data Quality Engineer** and **Data Engineer** roles in high-throughput fintech ecosystems. This platform automates ingestion, dimensional modeling (Star Schema, SCD Type 2, Incremental Loading), multi-layered data quality validation, **LLM-powered Root Cause Analysis (RCA)**, real-time Telegram incident alerting, and interactive observability dashboards.
 
 ---
 
